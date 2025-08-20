@@ -1,0 +1,45 @@
+{
+  "name": "mini-ec",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini EC Learning Project",
+  "scripts": {
+    "dev": "pnpm --parallel --filter './apps/*' dev",
+    "build": "pnpm --filter './packages/*' build && pnpm --filter './apps/*' build",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx --cache",
+    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --cache --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yaml,yml}\"",
+    "test": "pnpm -r test",
+    "typecheck": "tsc --build --verbose",
+    "typecheck:watch": "tsc --build --watch",
+    "clean": "pnpm -r exec rm -rf node_modules dist .next .turbo && rm -rf node_modules",
+    "clean:cache": "pnpm -r exec rm -rf .eslintcache .turbo && rm -rf .eslintcache",
+    "install:deps": "pnpm install",
+    "check-all": "pnpm run typecheck && pnpm run lint && pnpm run format:check",
+    "fix-all": "pnpm run format && pnpm run lint:fix"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "keywords": ["e-commerce", "learning", "monorepo"],
+  "author": "",
+  "license": "MIT",
+  "packageManager": "pnpm@10.11.0",
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.2.0",
+    "@typescript-eslint/parser": "^7.2.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-import-resolver-typescript": "^3.6.1",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-jsx-a11y": "^6.8.0",
+    "eslint-plugin-react": "^7.34.1",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-sonarjs": "^0.25.1",
+    "eslint-plugin-unicorn": "^52.0.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5"
+  }
+}
